@@ -17,6 +17,34 @@ def get_reco_args():
     )
 
     parser.add_argument(
+        "--DetectorSchema",
+        help="Name of the detector schema",
+        type=str,
+        default="MuColl_v1",
+    )
+
+    parser.add_argument(
+        "--MatFile",
+        help="Material maps file for tracking",
+        type=str,
+        default=os.environ.get("ACTSTRACKING_DATA", "")+"/k4ActsTracking/data/material-maps.json",
+    )
+
+    parser.add_argument(
+        "--TGeoFile",
+        help="TGeometry file for tracking",
+        type=str,
+        default=os.environ.get("ACTSTRACKING_DATA", "")+"/k4ActsTracking/data/MuColl_v1.root",
+    )
+
+    parser.add_argument(
+        "--TGeoDescFile",
+        help="TGeometry Subdetector JSON file for tracking",
+        type=str,
+        default=os.environ.get("ACTSTRACKING_DATA", "")+"/k4ActsTracking/data/MuColl_v1.json",
+    )
+
+    parser.add_argument(
         "--doTrackPerf",
         help="Run Performance Analysis on Tracking",
         action="store_true",
